@@ -1,0 +1,23 @@
+# `searcher.WhooshSearcher(app: Flask)`
+### `init_app(self, app: Flask)`
+Initializes the searcher. This is called automatically by `__init__()`. 
+
+### `get_index(self, obj: Model) -> FileIndex`
+Gets the index for the given object, creating one if it does not exist already.
+
+### `add_to_index(self, obj: Model)`
+Indexes a database object.
+
+### `remove_from_index(self, obj: Model)`
+Removes a database object from the index.
+
+
+# `mixin.SearchableMixin`
+### `init_search(cls, searcher: WhooshSearcher, db: SQLAlchemy)`
+Initializes the mixin. This should be done right after calling `WhooshSearcher(app)`. 
+
+### `search(cls, field: str, term: str, page: int=1, per_page: int=20) -> tuple(Query, int)`
+Searches the `field` of the model's index for the specified term. Returns an SQLAlchemy query object of the paginated results, as well as the total number of results.
+
+### `reindex(cls)`
+Indexes every entry in the table.
