@@ -16,8 +16,14 @@ Removes a database object from the index.
 ### `init_search(cls, searcher: WhooshSearcher, db: SQLAlchemy)`
 Initializes the mixin. This should be done right after calling `WhooshSearcher(app)`. 
 
-### `search(cls, field: str, term: str, page: int=1, per_page: int=20) -> tuple(Query, int)`
-Searches the `field` of the model's index for the specified term. Returns an SQLAlchemy query object of the paginated results, as well as the total number of results.
+### `search(cls, field: str, term: str, **kwargs) -> tuple(Query, int)`
+kwargs:
+* `paged = False`
+* `page = 1`
+* `per_page = 10`
+* `limit = None`
+
+Searches the `field` of the model's index for the specified term. By default, returns all results, but the number of results can be limited with `limit`. If `paged = True`, `limit` will be ignored, and results will be paginated, according to `page` and `per_page`. Returns an SQLAlchemy query containing the results, as well as an integer representing the total number of results. 
 
 ### `reindex(cls)`
 Indexes every entry in the table.
