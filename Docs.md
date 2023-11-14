@@ -1,4 +1,4 @@
-# `searcher.WhooshSearcher(app: Flask)`
+# `searcher.WhooshSearcher(app: Flask = None)`
 ### `init_app(self, app: Flask)`
 Initializes the searcher. This is called automatically by `__init__()`. 
 
